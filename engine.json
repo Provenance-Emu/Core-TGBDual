@@ -1,7 +1,7 @@
 {
   "module": "libtgbdual",
   "compiler": "clang++",
-  "engine": "TGB Dual",
+  "engine": "tgbdual",
   "license": "tgbdual/docs/COPYING-2.0.txt",
   "sources": [
     "tgbdual/gb_core/apu.cpp",

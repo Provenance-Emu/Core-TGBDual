@@ -1,0 +1,61 @@
+{
+  "module": "libtgbdual",
+  "compiler": "clang++",
+  "engine": "TGB Dual",
+  "license": "tgbdual/docs/COPYING-2.0.txt",
+  "sources": [
+    "tgbdual/gb_core/apu.cpp",
+    "tgbdual/gb_core/cheat.cpp",
+    "tgbdual/gb_core/cpu.cpp",
+    "tgbdual/gb_core/gb.cpp",
+    "tgbdual/gb_core/lcd.cpp",
+    "tgbdual/gb_core/mbc.cpp",
+    "tgbdual/gb_core/rom.cpp",
+    "tgbdual/gbr_interface/gbr.cpp",
+    "tgbdual/libretro/dmy_renderer.cpp",
+    "tgbdual/libretro/libretro.cpp"
+  ],
+  "flags": [
+    "-D__GCCUNIX__=1",
+    "-D__LIB_RETRO__=1",
+    "-D__LIBRETRO__=1",
+    "-DFRONTEND_SUPPORTS_RGB565=1",
+    "-DINLINE=inline",
+    "-DUSE_STRUCTS=1",
+    "-DNDEBUG",
+    "-fvisibility=default",
+    "-Wno-everything"
+  ],
+  "cxx_flags": [
+    "-std=gnu++17"
+  ],
+  "includes": [
+    "tgbdual/libretro-common/include"
+  ],
+  "headers": {
+    "tgbdual/gb_core/gb.h": "libtgbdual/gb.h",
+    "tgbdual/gb_core/gb_types.h": "libtgbdual/gb_types.h",
+    "tgbdual/gb_core/renderer.h": "libtgbdual/renderer.h",
+    "tgbdual/gb_core/serializer.h": "libtgbdual/serializer.h",
+    "tgbdual/libretro/libretro.h": "libtgbdual/libretro.h",
+    "provenance/libtgbdual.h": "libtgbdual/libtgbdual.h"
+  },
+  "module_requires": [
+    "cplusplus"
+  ],
+  "module_headers": [
+    "libtgbdual/libtgbdual.h"
+  ],
+  "smoke": "smoke/main.cpp",
+  "smoke_flags": [
+    "-std=gnu++17",
+    "-D__GCCUNIX__=1",
+    "-D__LIBRETRO__=1",
+    "-DFRONTEND_SUPPORTS_RGB565=1",
+    "-DINLINE=inline",
+    "-DUSE_STRUCTS=1"
+  ],
+  "link": [
+    "c++"
+  ]
+}

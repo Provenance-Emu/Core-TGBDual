@@ -178,6 +178,11 @@ int main() {
     }
 
     retro_unload_game();
+    // A frontend may load another game in the same process; the second load
+    // must work and must not touch state the first unload freed.
+    if (!retro_load_game(&game)) fail(3, "retro_load_game failed after an unload");
+    run_frame();
+    retro_unload_game();
     retro_deinit();
     std::puts("smoke: ok");
     return 0;

@@ -11,8 +11,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "libtgbdual",
-            url: "https://github.com/Provenance-Emu/Core-TGBDual/releases/download/v0.1.0/libtgbdual.xcframework.zip",
-            checksum: "0000000000000000000000000000000000000000000000000000000000000000"
+            url: "https://github.com/Provenance-Emu/Core-TGBDual/releases/download/v0.1.1/libtgbdual.xcframework.zip",
+            checksum: "86da51560f6eb2f034602370b716d915cdfc24803fa8e97934abaa9200c83813"
         )
     ]
 )

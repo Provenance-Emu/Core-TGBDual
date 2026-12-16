@@ -78,7 +78,10 @@ int audio_2p_mode                        = 0;
 bool already_checked_options             = false;
 bool libretro_supports_persistent_buffer = false;
 bool libretro_supports_bitmasks          = false;
-struct retro_system_av_info *my_av_info  = (retro_system_av_info*)malloc(sizeof(*my_av_info));
+// Static storage: it lives as long as the image, so unloading one game and
+// loading another never touches freed memory.
+static struct retro_system_av_info my_av_info_storage;
+struct retro_system_av_info *my_av_info  = &my_av_info_storage;
 
 void retro_get_system_info(struct retro_system_info *info)
 {
@@ -405,7 +408,6 @@ void retro_unload_game(void)
          render[i] = NULL;
       }
    }
-   free(my_av_info);
    libretro_supports_persistent_buffer = false;
 }
 
